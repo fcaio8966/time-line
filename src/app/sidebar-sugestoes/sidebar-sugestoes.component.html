@@ -1,0 +1,11 @@
+<
+<aside class="sugestoes">
+  <h3>Sugestões para seguir</h3>
+  <ul>
+    <li *ngFor="let s of sugestoes">
+      <img [src]="s.foto" [alt]="s.nome" />
+      <span>{{ s.nome }}</span>
+      <button>Seguir</button>
+    </li>
+  </ul>
+</aside>

@@ -1,0 +1,16 @@
+<section class="feed">
+  <div class="composer">
+    <input type="text" placeholder="Compartilhe sua descoberta..." />
+    <button>Publicar</button>
+  </div>
+
+  <article class="post" *ngFor="let p of posts">
+    <header class="post-header">
+      <img [src]="p.fotoAutor" [alt]="p.autor" />
+      <span>{{ p.autor }}</span>
+    </header>
+    <p class="post-content">{{ p.conteudo }}</p>
+    <img *ngIf="p.imagem" class="post-img" [src]="p.imagem" alt="Post" />
+  </article>
+</section>
+

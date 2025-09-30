@@ -1,12 +1,23 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { HeaderComponent } from './header/header.component';
+import { SidebarCategoriasComponent } from './sidebar-categorias/sidebar-categorias.component';
+import { SidebarSugestoesComponent } from './sidebar-sugestoes/sidebar-sugestoes.component';
+import { FeedComponent } from './feed/feed.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrls: ['./app.component.css'],
+  imports: [
+    CommonModule,
+    HeaderComponent,
+    SidebarCategoriasComponent,
+    SidebarSugestoesComponent,
+    FeedComponent
+  ]
 })
 export class AppComponent {
-  title = 'time-line';
+  // Futuro: injetar services e dados dinâmicos
 }

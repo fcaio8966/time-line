@@ -1,29 +1,47 @@
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
+import { HeaderComponent } from './header/header.component';
+import { SidebarCategoriasComponent } from './sidebar-categorias/sidebar-categorias.component';
+import { SidebarSugestoesComponent } from './sidebar-sugestoes/sidebar-sugestoes.component';
+import { FeedComponent } from './feed/feed.component';
 
-describe('AppComponent', () => {
+describe('AppComponent (Home Layout)', () => {
+  let component: AppComponent;
+  let fixture: ComponentFixture<AppComponent>;
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AppComponent],
+      imports: [
+        AppComponent,
+        HeaderComponent,
+        SidebarCategoriasComponent,
+        SidebarSugestoesComponent,
+        FeedComponent
+      ]
     }).compileComponents();
-  });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it(`should have the 'time-line' title`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('time-line');
-  });
-
-  it('should render title', () => {
-    const fixture = TestBed.createComponent(AppComponent);
+    fixture = TestBed.createComponent(AppComponent);
+    component = fixture.componentInstance;
     fixture.detectChanges();
+  });
+
+  it('should create the app root', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('should render header', () => {
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, time-line');
+    expect(compiled.querySelector('app-header')).toBeTruthy();
+  });
+
+  it('should render feed', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('app-feed')).toBeTruthy();
+  });
+
+  it('should render sidebars', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('app-sidebar-categorias')).toBeTruthy();
+    expect(compiled.querySelector('app-sidebar-sugestoes')).toBeTruthy();
   });
 });
